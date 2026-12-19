@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./context/LanguageContext";
+import { business } from "./data/business";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const playfair = Playfair_Display({
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Purusa Utama" }],
   creator: "Purusa Utama",
   publisher: "Purusa Utama",
+  alternates: {
+    canonical: "https://www.purusautama.com/",
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -74,6 +78,12 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className={`${inter.variable} ${playfair.variable} font-sans relative`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(business).replace(/</g, "\\u003c"),
+          }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
