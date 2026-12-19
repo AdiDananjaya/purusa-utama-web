@@ -3,15 +3,18 @@
     "services": "Layanan",
     "gallery": "Galeri",
     "reviews": "Ulasan",
-    "contact": "Hubungi Kami"
+    "contact": "Hubungi Kami",
+    "skip": "Lewati ke konten utama"
   },
   "hero": {
+    "badge": "SEJAK TAHUN 2000",
     "headline": "Sewa Tenda & Dekorasi Elegan di Bali",
     "subheadline": "Menciptakan suasana tak terlupakan untuk pernikahan dan acara sejak tahun 2000.",
     "cta": "Pesan Sekarang",
     "cta2": "Pesan Online"
   },
   "services": {
+    "eyebrow": "LAYANAN",
     "title": "Layanan Kami",
     "items": [
       {
@@ -37,10 +40,13 @@
     ]
   },
   "gallery": {
+    "eyebrow": "GALERI",
     "title": "Galeri Acara"
   },
   "testimonials": {
+    "eyebrow": "ULASAN",
     "title": "Apa Kata Klien Kami",
+    "ratingLabel": "5 dari 5 bintang",
     "reviews": [
       {
         "id": 1,

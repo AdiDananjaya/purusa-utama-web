@@ -1,54 +1,112 @@
 "use client";
 
-import { useLanguage } from "../context/LanguageContext";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
+import { media } from "../data/media";
+
+type GalleryMediaKey = keyof typeof media.gallery;
+
+type GalleryItem = {
+  key: GalleryMediaKey;
+  badge: string;
+  shapeClass: string;
+};
+
+const desktopColumns: GalleryItem[][] = [
+  [
+    { key: "candle", badge: "01", shapeClass: "aspect-[400/560]" },
+    { key: "garden-couple", badge: "02", shapeClass: "aspect-[400/286]" },
+  ],
+  [
+    { key: "pier-heart", badge: "03", shapeClass: "aspect-[400/380]" },
+    { key: "table-setup", badge: "04", shapeClass: "aspect-[400/466]" },
+  ],
+  [{ key: "ceremony-tent", badge: "05", shapeClass: "aspect-[400/870]" }],
+];
+
+const mobileItems: GalleryItem[] = [
+  { key: "pier-heart", badge: "01", shapeClass: "col-span-2 aspect-[342/250]" },
+  { key: "candle", badge: "02", shapeClass: "aspect-[165/330]" },
+  { key: "table-setup", badge: "03", shapeClass: "aspect-[165/330]" },
+  { key: "garden-couple", badge: "04", shapeClass: "col-span-2 aspect-[342/250]" },
+  { key: "pier-heart", badge: "05", shapeClass: "col-span-2 aspect-[342/190]" },
+];
 
 export default function Gallery() {
-  const { dict } = useLanguage();
-
-  const placeholderImages = [
-    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=80"
-  ];
+  const { language, dict } = useLanguage();
 
   return (
-    <section id="gallery" className="py-24 bg-white">
-      <div className="container mx-auto px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-brand-dark mb-4">{dict.gallery.title}</h2>
-          <div className="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
-        </motion.div>
+    <section id="gallery" className="scroll-mt-6 bg-paper text-ink">
+      <div className="section-x mx-auto max-w-[1440px] pb-11 pt-16 lg:pb-[120px] lg:pt-[106px]">
+        <p className="font-sans text-[13px] font-bold leading-[1.4] tracking-[0.2em] text-clay lg:text-[15px]">
+          {dict.gallery.eyebrow}
+        </p>
+        <h2 className="type-section-title mt-2 font-display font-normal leading-[1.02] tracking-[-0.02em] text-ink lg:leading-[1.05]">
+          {dict.gallery.title}
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {placeholderImages.map((src, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative aspect-square overflow-hidden group rounded-xl"
-            >
-              <Image 
-                src={src} 
-                alt={`Event Gallery ${index + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </motion.div>
+        <div
+          className="mt-[21px] h-px w-full bg-clay lg:mt-[46px]"
+          aria-hidden="true"
+        />
+
+        <div className="mt-[90px] grid grid-cols-2 gap-3 lg:hidden">
+          {mobileItems.map((item, index) => {
+            const image = media.gallery[item.key];
+            return (
+              <figure
+                key={`${item.key}-${index}`}
+                className={`relative overflow-hidden rounded-[20px] bg-sage ${item.shapeClass}`}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt[language]}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 0vw"
+                  className="object-cover"
+                  style={{ objectPosition: "position" in image ? image.position : "50% 50%" }}
+                />
+                <figcaption
+                  aria-hidden="true"
+                  className="absolute left-3.5 top-3.5 inline-flex h-7 w-10 items-center justify-center rounded-[14px] bg-[#26302C] font-sans text-[13px] font-bold leading-[1.4] text-[#F6F1E7]"
+                >
+                  {item.badge}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+
+        <div className="mt-[68px] hidden grid-cols-3 gap-6 lg:grid">
+          {desktopColumns.map((column, columnIndex) => (
+            <div key={columnIndex} className="flex flex-col gap-6">
+              {column.map((item) => {
+                const image = media.gallery[item.key];
+                return (
+                  <figure
+                    key={item.key}
+                    className={`relative overflow-hidden rounded-[24px] bg-sage ${item.shapeClass}`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt[language]}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 0vw"
+                      className="object-cover"
+                      style={{
+                        objectPosition: "position" in image ? image.position : "50% 50%",
+                      }}
+                    />
+                    <figcaption
+                      aria-hidden="true"
+                      className="absolute left-5 top-5 inline-flex h-[34px] w-14 items-center justify-center rounded-[17px] bg-ink/60 font-sans text-sm font-bold leading-[1.4] tracking-[0.08em] text-cream backdrop-blur-sm"
+                    >
+                      {item.badge}
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           ))}
         </div>
       </div>

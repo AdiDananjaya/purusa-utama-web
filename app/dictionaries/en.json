@@ -3,15 +3,18 @@
     "services": "Services",
     "gallery": "Gallery",
     "reviews": "Reviews",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "skip": "Skip to main content"
   },
   "hero": {
+    "badge": "SINCE 2000",
     "headline": "Elegant Tent & Decoration Rentals in Bali",
     "subheadline": "Creating unforgettable atmospheres for weddings and events since 2000.",
     "cta": "Book Your Dates",
     "cta2": "Order Online"
   },
   "services": {
+    "eyebrow": "SERVICES",
     "title": "Our Services",
     "items": [
       {
@@ -37,10 +40,13 @@
     ]
   },
   "gallery": {
+    "eyebrow": "GALLERY",
     "title": "Past Events"
   },
   "testimonials": {
+    "eyebrow": "REVIEWS",
     "title": "What Our Clients Say",
+    "ratingLabel": "Rated 5 out of 5 stars",
     "reviews": [
       {
         "id": 1,

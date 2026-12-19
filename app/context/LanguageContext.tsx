@@ -17,33 +17,31 @@ const LanguageContext = createContext<LanguageContextProps | undefined>(undefine
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [language, setLanguage] = useState<Language>("id");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Optionally load from localStorage on mount
-    const saved = localStorage.getItem("purusa-lang") as Language;
+    const saved = window.localStorage.getItem("purusa-lang");
     if (saved === "en" || saved === "id") {
       setLanguage(saved);
     }
-    setMounted(true);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const toggleLanguage = () => {
-    const newLang = language === "id" ? "en" : "id";
-    setLanguage(newLang);
-    localStorage.setItem("purusa-lang", newLang);
+    setLanguage((current) => {
+      const next = current === "id" ? "en" : "id";
+      try {
+        window.localStorage.setItem("purusa-lang", next);
+      } catch {
+        // Ignore storage failures (private mode, etc.)
+      }
+      return next;
+    });
   };
 
-  const dict = language === "en" ? en : id;
-
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <LanguageContext.Provider value={{ language: "id", toggleLanguage: () => {}, dict: id }}>
-        <div style={{ visibility: "hidden" }}>{children}</div>
-      </LanguageContext.Provider>
-    );
-  }
+  const dict = (language === "en" ? en : id) as Dictionary;
 
   return (
     <LanguageContext.Provider value={{ language, toggleLanguage, dict }}>

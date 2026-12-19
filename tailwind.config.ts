@@ -9,12 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          dark: "#1A1A1A",
-          gold: "#D4AF37",
-          light: "#F9F9F9",
-          gray: "#F3F4F6",
-        },
+        ink: "#111815",
+        forest: "#1E3B32",
+        paper: "#F4F0E8",
+        cream: "#FCFAF5",
+        clay: "#D96C45",
+        sage: "#CAD6C4",
+      },
+      fontFamily: {
+        sans: [
+          "var(--font-inter)",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
+        ],
+        display: ["var(--font-playfair)", "Georgia", "Cambria", "serif"],
       },
     },
   },

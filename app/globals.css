@@ -6,7 +6,194 @@
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-brand-light text-brand-dark;
+    @apply bg-ink font-sans text-cream antialiased;
+  }
+
+  ::selection {
+    background-color: #d96c45;
+    color: #111815;
+  }
+}
+
+@layer utilities {
+  .section-x {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .type-hero-title {
+    font-size: 54px;
+  }
+
+  .type-hero-subtitle {
+    font-size: 16px;
+  }
+
+  .type-section-title {
+    font-size: 48px;
+  }
+
+  .type-review-title {
+    font-size: 46px;
+  }
+
+  .type-service-feature-title {
+    font-size: 34px;
+  }
+
+  .type-service-feature-copy {
+    font-size: 15px;
+  }
+
+  .type-service-card-title {
+    font-size: 25px;
+  }
+
+  .type-service-card-copy {
+    font-size: 15px;
+  }
+
+  .type-review-quote {
+    font-size: 17px;
+  }
+
+  .type-review-author {
+    font-size: 12px;
+  }
+
+  .type-footer-brand {
+    font-size: 38px;
+  }
+
+  .type-footer-copy {
+    font-size: 15px;
+  }
+
+  .type-footer-cta {
+    font-size: 16px;
+  }
+
+  .footer-cta-primary,
+  .footer-cta-secondary {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .section-x {
+      padding-left: clamp(2rem, 6.67vw, 6rem);
+      padding-right: clamp(2rem, 6.67vw, 6rem);
+    }
+
+    .type-hero-title {
+      font-size: clamp(56px, 7.78vw, 112px);
+    }
+
+    .type-hero-subtitle {
+      font-size: clamp(16px, 1.67vw, 24px);
+    }
+
+    .type-section-title {
+      font-size: clamp(54px, 5.28vw, 76px);
+    }
+
+    .type-review-title {
+      font-size: clamp(48px, 4.72vw, 68px);
+    }
+
+    .type-service-feature-title {
+      font-size: clamp(34px, 3.19vw, 46px);
+    }
+
+    .type-service-feature-copy {
+      font-size: clamp(14px, 1.32vw, 19px);
+    }
+
+    .type-service-card-title {
+      font-size: clamp(22px, 1.94vw, 28px);
+    }
+
+    .type-service-card-copy {
+      font-size: clamp(13px, 1.18vw, 17px);
+    }
+
+    .type-review-quote {
+      font-size: clamp(16px, 1.53vw, 22px);
+    }
+
+    .type-review-author {
+      font-size: clamp(12px, 0.97vw, 14px);
+    }
+
+    .type-footer-brand {
+      font-size: clamp(38px, calc(7.93vw - 42px), 72px);
+    }
+
+    .type-footer-copy {
+      font-size: clamp(15px, 1.25vw, 18px);
+    }
+
+    .type-footer-cta {
+      font-size: clamp(15px, 1.18vw, 17px);
+    }
+
+    .service-thumb {
+      width: clamp(156px, 15.3vw, 220px);
+    }
+
+    .footer-cta-primary {
+      width: clamp(224px, 18.75vw, 270px);
+    }
+
+    .footer-cta-secondary {
+      width: clamp(190px, 16.95vw, 244px);
+    }
+  }
+
+  .hero-rise {
+    animation: hero-rise 0.8s cubic-bezier(0.22, 0.7, 0.22, 1) both;
+  }
+
+  .menu-rise {
+    animation: menu-rise 0.22s ease-out both;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
