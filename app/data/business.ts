@@ -1,6 +1,9 @@
 import id from "../dictionaries/id.json";
 
 const siteUrl = "https://www.purusautama.com/";
+export const siteOrigin = siteUrl.replace(/\/$/, "");
+export const whatsappUrl = "http://wa.me/+6289505880643";
+export const bookingUrl = "https://sewa.purusautama.com/";
 
 export const business = {
   "@context": "https://schema.org",

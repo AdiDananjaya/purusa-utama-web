@@ -39,7 +39,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.purusautama.com/"),
-  title: "Purusa Utama | Sewa Tenda & Dekorasi Bali",
+  title: {
+    default: "Purusa Utama | Sewa Tenda & Dekorasi Bali",
+    template: "%s | Purusa Utama",
+  },
   description:
     "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Bali. Menciptakan suasana premium tak terlupakan untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
   keywords: [

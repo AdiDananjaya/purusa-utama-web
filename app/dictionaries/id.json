@@ -25,6 +25,7 @@
   "services": {
     "eyebrow": "LAYANAN",
     "title": "Layanan Kami",
+    "learnMore": "Pelajari layanan",
     "items": [
       {
         "id": "vip-tents",
@@ -79,6 +80,8 @@
     "cta2": "Pesan Online",
     "address": "Jl. Seririt-Pupuan, Ringdikit, Kec. Seririt, Kabupaten Buleleng, Bali 81153",
     "copyright": "© 2026 Purusa Utama. Hak Cipta Dilindungi.",
-    "backToTop": "Kembali ke atas"
+    "backToTop": "Kembali ke atas",
+    "servicesLabel": "Layanan",
+    "allServices": "Lihat semua layanan"
   }
 }

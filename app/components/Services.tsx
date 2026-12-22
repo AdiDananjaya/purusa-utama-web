@@ -1,15 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { media } from "../data/media";
+import type { ServiceSlug } from "../data/servicePages";
 import Reveal from "./Reveal";
 
 type ServiceMediaKey = keyof typeof media.services;
 
+const servicePageByItem: Record<string, ServiceSlug> = {
+  "vip-tents": "sewa-tenda-vip-bali",
+  "standard-tents": "sewa-tenda-plafon-bali",
+  furniture: "sewa-kursi-meja-bali",
+  "lighting-ac": "sewa-ac-pencahayaan-bali",
+};
+
 export default function Services() {
   const { language, dict } = useLanguage();
   const [feature, ...rest] = dict.services.items;
+  const featureSlug = servicePageByItem[feature.id];
 
   return (
     <section
@@ -66,6 +76,18 @@ export default function Services() {
                 <p className="type-service-feature-copy mt-3 text-pretty leading-[1.55] text-[#EDE8DC] lg:mt-4">
                   {feature.description}
                 </p>
+                <a
+                  href={`/layanan/${featureSlug}`}
+                  aria-label={`${feature.title} — ${dict.services.learnMore}`}
+                  className="group/link mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-cream/30 px-5 text-sm font-bold leading-none text-cream transition-colors duration-150 hover:bg-cream hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                >
+                  {dict.services.learnMore}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className="h-4 w-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                </a>
               </div>
             </article>
           </Reveal>
@@ -74,6 +96,7 @@ export default function Services() {
             {rest.map((item, index) => {
               const image = media.services[item.id as ServiceMediaKey];
               const number = String(index + 2).padStart(2, "0");
+              const serviceSlug = servicePageByItem[item.id];
 
               return (
                 <Reveal key={item.id} delay={index * 80} className="flex-1">
@@ -101,6 +124,18 @@ export default function Services() {
                       <p className="type-service-card-copy mt-2 text-pretty leading-[1.5] text-[#3F4B45] lg:mt-2.5">
                         {item.description}
                       </p>
+                      <a
+                        href={`/layanan/${serviceSlug}`}
+                        aria-label={`${item.title} — ${dict.services.learnMore}`}
+                        className="group/link mt-2.5 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full text-sm font-bold leading-none text-clay-deep transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                      >
+                        {dict.services.learnMore}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          strokeWidth={1.75}
+                          className="h-4 w-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                        />
+                      </a>
                     </div>
                   </article>
                 </Reveal>

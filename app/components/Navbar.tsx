@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -8,16 +9,20 @@ import BrandMark from "./BrandMark";
 
 export default function Navbar() {
   const { language, toggleLanguage, dict } = useLanguage();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerBarRef = useRef<HTMLDivElement>(null);
 
   const links = [
-    { href: "#services", label: dict.nav.services },
-    { href: "#gallery", label: dict.nav.gallery },
-    { href: "#reviews", label: dict.nav.reviews },
+    { href: isHome ? "#services" : "/#services", label: dict.nav.services },
+    { href: isHome ? "#gallery" : "/#gallery", label: dict.nav.gallery },
+    { href: isHome ? "#reviews" : "/#reviews", label: dict.nav.reviews },
   ];
+  const homeHref = isHome ? "#top" : "/";
+  const contactHref = "#contact";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -100,7 +105,7 @@ export default function Navbar() {
         >
           <div className="section-x mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 lg:h-[88px]">
             <a
-              href="#top"
+              href={homeHref}
               translate="no"
               aria-label={dict.nav.home}
               className="group inline-flex min-h-11 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper lg:gap-3"
@@ -146,7 +151,7 @@ export default function Navbar() {
                   <span translate="no">{languageLabel}</span>
                 </button>
                 <a
-                  href="#contact"
+                  href={contactHref}
                   className="btn btn-primary group h-11 px-5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 >
                   {dict.nav.contact}
@@ -233,7 +238,7 @@ export default function Navbar() {
                   </ul>
                 </nav>
                 <a
-                  href="#contact"
+                  href={contactHref}
                   onClick={() => setMobileMenuOpen(false)}
                   className="btn btn-primary group mt-4 h-14 w-full px-6 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                 >

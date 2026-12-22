@@ -15,6 +15,9 @@
 # production
 /build
 
+# opencode local tooling
+.opencode/
+
 # misc
 .DS_Store
 *.pem

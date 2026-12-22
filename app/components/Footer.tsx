@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUp, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { media } from "../data/media";
+import { servicePages } from "../data/servicePages";
 import BrandMark from "./BrandMark";
 import Reveal from "./Reveal";
 
@@ -96,7 +97,38 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-cream/10 pt-5 text-sm leading-none text-sage/75 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+        <div className="mt-10 border-t border-cream/10 pt-8 lg:mt-14">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-bold uppercase leading-none tracking-[0.16em] text-sage/75">
+              {dict.footer.servicesLabel}
+            </p>
+            <a
+              href="/layanan"
+              className="group inline-flex min-h-11 items-center gap-1.5 rounded-full text-sm font-bold leading-none text-cream transition-colors duration-150 hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              {dict.footer.allServices}
+              <ArrowUpRight
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </a>
+          </div>
+          <ul className="mt-3 flex flex-wrap gap-2.5">
+            {servicePages.map((page) => (
+              <li key={page.slug}>
+                <a
+                  href={`/layanan/${page.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-cream/20 px-4 text-sm font-medium leading-none text-cream transition-colors duration-150 hover:border-cream hover:bg-cream hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                >
+                  {page.navLabel[language]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-cream/10 pt-5 text-sm leading-none text-sage/75 sm:flex-row sm:items-center sm:justify-between">
           <p>{dict.footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="hidden sm:inline">Bali, Indonesia</span>
