@@ -105,27 +105,17 @@ export const media = {
         id: "Penari adat Bali dalam upacara di bawah tenda seremonial",
         en: "Balinese traditional dancers in a ceremony under a ceremonial tent",
       },
+      position: "42% 45%",
     },
   },
   footerBand: {
-    desktop: {
-      src: "/images/new-bali-modern/gallery-aerial-cliff-tents.jpg",
-      width: 1600,
-      height: 1200,
-      alt: {
-        id: "Pemandangan udara pesisir hijau Bali dengan tenda acara di tebing",
-        en: "Aerial view of a lush coastal landscape in Bali with event tents on a cliff",
-      },
-      position: "50% 45%",
+    src: "/images/new-bali-modern/gallery-aerial-cliff-tents.jpg",
+    width: 1600,
+    height: 1200,
+    alt: {
+      id: "Pemandangan udara pesisir hijau Bali dengan tenda acara di tebing",
+      en: "Aerial view of a lush coastal landscape in Bali with event tents on a cliff",
     },
-    mobile: {
-      src: "/images/new-bali-modern/gallery-pier-heart.jpg",
-      width: 1200,
-      height: 1800,
-      alt: {
-        id: "Dekorasi pernikahan berbentuk hati dengan kursi di dermaga hutan Bali",
-        en: "Outdoor wedding setup with a floral heart and chairs on a pier in Bali",
-      },
-    },
+    position: "50% 48%",
   },
 } as const satisfies Record<string, unknown>;

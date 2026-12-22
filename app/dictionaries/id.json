@@ -4,14 +4,23 @@
     "gallery": "Galeri",
     "reviews": "Ulasan",
     "contact": "Hubungi Kami",
-    "skip": "Lewati ke konten utama"
+    "skip": "Lewati ke konten utama",
+    "home": "Purusa Utama — ke beranda"
+  },
+  "a11y": {
+    "newTab": "Membuka tab baru"
   },
   "hero": {
     "badge": "SEJAK TAHUN 2000",
     "headline": "Sewa Tenda & Dekorasi Elegan di Bali",
+    "headlinePrefix": "Sewa Tenda & Dekorasi ",
+    "headlineHighlight": "Elegan",
+    "headlineSuffix": " di Bali",
     "subheadline": "Menciptakan suasana tak terlupakan untuk pernikahan dan acara sejak tahun 2000.",
     "cta": "Pesan Sekarang",
-    "cta2": "Pesan Online"
+    "cta2": "Pesan Online",
+    "location": "Buleleng, Bali",
+    "eventTypes": "Pernikahan & Acara"
   },
   "services": {
     "eyebrow": "LAYANAN",
@@ -69,6 +78,7 @@
     "cta": "Hubungi via WhatsApp",
     "cta2": "Pesan Online",
     "address": "Jl. Seririt-Pupuan, Ringdikit, Kec. Seririt, Kabupaten Buleleng, Bali 81153",
-    "copyright": "© 2026 Purusa Utama. Hak Cipta Dilindungi."
+    "copyright": "© 2026 Purusa Utama. Hak Cipta Dilindungi.",
+    "backToTop": "Kembali ke atas"
   }
 }

@@ -1,73 +1,119 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUp, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { media } from "../data/media";
+import BrandMark from "./BrandMark";
+import Reveal from "./Reveal";
 
 export default function Footer() {
   const { language, dict } = useLanguage();
 
   return (
-    <>
-      <div className="mx-auto max-w-[1440px]">
-        <div className="relative h-[150px] w-full overflow-hidden border-y-2 border-clay lg:h-[200px] lg:border-y">
+    <footer
+      id="contact"
+      className="relative scroll-mt-[72px] overflow-hidden bg-ink text-cream lg:scroll-mt-[88px]"
+    >
+      <div className="mx-auto max-w-[1440px] px-3 pt-4 sm:px-4 lg:px-8 lg:pt-6">
+        <div className="relative h-[190px] overflow-hidden rounded-[28px] bg-forest sm:h-[240px] lg:h-[320px] lg:rounded-[40px]">
           <Image
-            src={media.footerBand.mobile.src}
-            alt={media.footerBand.mobile.alt[language]}
+            src={media.footerBand.src}
+            alt={media.footerBand.alt[language]}
             fill
-            sizes="(max-width: 1023px) 100vw, 0vw"
-            className="object-cover lg:hidden"
+            sizes="100vw"
+            className="object-cover object-[50%_48%]"
           />
-          <Image
-            src={media.footerBand.desktop.src}
-            alt={media.footerBand.desktop.alt[language]}
-            fill
-            sizes="(min-width: 1024px) 100vw, 0vw"
-            className="hidden object-cover object-[50%_45%] lg:block"
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,24,21,0.04)_0%,rgba(17,24,21,0.58)_100%)]"
           />
-          <div className="absolute inset-0 bg-[#5A2A1A]/60 lg:bg-[#3A1A10]/[0.62]" aria-hidden="true" />
+          <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-4 py-2.5 text-xs font-bold uppercase leading-none tracking-[0.14em] text-ink backdrop-blur-sm lg:bottom-6 lg:left-6">
+            <MapPin aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-clay-deep" />
+            {dict.hero.location}
+          </div>
         </div>
       </div>
 
-      <footer id="contact" className="scroll-mt-6 bg-ink text-cream">
-        <div className="section-x mx-auto max-w-[1440px] pb-[92px] pt-10 lg:pb-7 lg:pt-12">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+      <div className="section-x mx-auto max-w-[1440px] pb-10 pt-10 lg:pb-8 lg:pt-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
+          <Reveal>
             <div>
-              <h2 className="type-footer-brand font-display font-normal leading-[1.05] tracking-normal text-[#F6F1E7] lg:tracking-[-0.02em] lg:text-cream">
-                PURUSA UTAMA
-              </h2>
-              <p className="type-footer-copy mt-[15px] max-w-[320px] font-sans font-normal leading-[1.5] text-sage lg:mt-5 lg:max-w-[720px] lg:leading-[1.4]">
-                {dict.footer.address}
+              <div className="flex items-start gap-3 lg:gap-5">
+                <BrandMark className="mt-1 h-10 w-10 shrink-0 lg:mt-2 lg:h-16 lg:w-16" />
+                <h2
+                  translate="no"
+                  className="type-footer-brand font-display font-black uppercase leading-[0.92] tracking-[-0.04em] text-cream"
+                >
+                  Purusa{" "}
+                  <br />
+                  Utama
+                </h2>
+              </div>
+              <p className="type-footer-copy mt-5 flex max-w-[440px] items-start gap-2.5 text-pretty leading-[1.55] text-sage/90 lg:mt-6">
+                <MapPin
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="mt-1 h-4 w-4 shrink-0 text-clay"
+                />
+                <span>{dict.footer.address}</span>
               </p>
             </div>
+          </Reveal>
 
-            <div className="mt-[59px] flex flex-col gap-3 lg:mt-6 lg:flex-row lg:gap-4">
+          <Reveal delay={90}>
+            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
               <a
                 href="http://wa.me/+6289505880643"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-cta-primary type-footer-cta inline-flex h-14 items-center justify-center rounded-[28px] bg-clay px-6 font-sans font-bold leading-[1.4] tracking-[0.01em] text-white transition-colors hover:bg-[#e17b56] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:h-[60px] lg:rounded-[30px] lg:text-ink"
+                className="btn btn-primary group h-14 px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:h-[60px] lg:px-7"
               >
-                {dict.footer.cta}
+                <MessageCircle aria-hidden="true" strokeWidth={1.75} className="h-[18px] w-[18px]" />
+                <span className="type-footer-cta">{dict.footer.cta}</span>
+                <span className="sr-only"> ({dict.a11y.newTab})</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="h-[18px] w-[18px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                />
               </a>
               <a
                 href="https://pos.purusautama.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-cta-secondary type-footer-cta inline-flex h-14 items-center justify-center rounded-[28px] bg-cream px-6 font-sans font-bold leading-[1.4] tracking-[0.01em] text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:h-[60px] lg:rounded-[30px]"
+                className="btn btn-ghost-light group h-14 px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:h-[60px] lg:px-7"
               >
-                {dict.footer.cta2}
+                <span className="type-footer-cta">{dict.footer.cta2}</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="h-[18px] w-[18px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                />
+                <span className="sr-only"> ({dict.a11y.newTab})</span>
               </a>
             </div>
-          </div>
+          </Reveal>
+        </div>
 
-          <div className="mt-9 border-t border-[#3A5A4E] pt-[19px] lg:mt-[30px] lg:border-[#35574B] lg:pt-4">
-            <p className="font-sans text-[13px] font-normal leading-[1.4] text-[#8FA095] lg:text-sm lg:text-[#9AA89F]">
-              {dict.footer.copyright}
-            </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-cream/10 pt-5 text-sm leading-none text-sage/75 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+          <p>{dict.footer.copyright}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="hidden sm:inline">Bali, Indonesia</span>
+            <a
+              href="#top"
+              className="group inline-flex min-h-11 items-center gap-1.5 font-bold text-cream transition-colors duration-150 hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              {dict.footer.backToTop}
+              <ArrowUp
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </a>
           </div>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

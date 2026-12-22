@@ -19,9 +19,13 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   const [language, setLanguage] = useState<Language>("id");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("purusa-lang");
-    if (saved === "en" || saved === "id") {
-      setLanguage(saved);
+    try {
+      const saved = window.localStorage.getItem("purusa-lang");
+      if (saved === "en" || saved === "id") {
+        setLanguage(saved);
+      }
+    } catch {
+      // Ignore storage failures (private mode, blocked storage, etc.)
     }
   }, []);
 

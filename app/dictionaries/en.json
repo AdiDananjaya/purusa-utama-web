@@ -4,14 +4,23 @@
     "gallery": "Gallery",
     "reviews": "Reviews",
     "contact": "Contact Us",
-    "skip": "Skip to main content"
+    "skip": "Skip to main content",
+    "home": "Purusa Utama — home"
+  },
+  "a11y": {
+    "newTab": "Opens in a new tab"
   },
   "hero": {
     "badge": "SINCE 2000",
     "headline": "Elegant Tent & Decoration Rentals in Bali",
+    "headlinePrefix": "Elegant ",
+    "headlineHighlight": "Tent & Decoration",
+    "headlineSuffix": " Rentals in Bali",
     "subheadline": "Creating unforgettable atmospheres for weddings and events since 2000.",
     "cta": "Book Your Dates",
-    "cta2": "Order Online"
+    "cta2": "Order Online",
+    "location": "Buleleng, Bali",
+    "eventTypes": "Weddings & Events"
   },
   "services": {
     "eyebrow": "SERVICES",
@@ -69,6 +78,7 @@
     "cta": "Chat on WhatsApp",
     "cta2": "Order Online",
     "address": "Jl. Seririt-Pupuan, Ringdikit, Kec. Seririt, Kabupaten Buleleng, Bali 81153",
-    "copyright": "© 2026 Purusa Utama. All Rights Reserved."
+    "copyright": "© 2026 Purusa Utama. All Rights Reserved.",
+    "backToTop": "Back to top"
   }
 }

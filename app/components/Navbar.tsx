@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import BrandMark from "./BrandMark";
 
 export default function Navbar() {
   const { language, toggleLanguage, dict } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerBarRef = useRef<HTMLDivElement>(null);
 
   const links = [
     { href: "#services", label: dict.nav.services },
@@ -14,10 +20,20 @@ export default function Navbar() {
   ];
 
   useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 8);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
     if (!mobileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
 
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
@@ -33,136 +49,205 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleOutsidePointer = (event: PointerEvent) => {
+      if (!headerBarRef.current?.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleOutsideFocus = (event: FocusEvent) => {
+      if (!headerBarRef.current?.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    document.addEventListener("focusin", handleOutsideFocus);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+      document.removeEventListener("focusin", handleOutsideFocus);
+    };
+  }, [mobileMenuOpen]);
+
   const languageLabel = language === "id" ? "ID" : "EN";
   const languageAria =
     language === "id" ? "Ganti bahasa ke Inggris" : "Switch language to Indonesian";
+  const menuLabel = mobileMenuOpen
+    ? language === "id"
+      ? "Tutup menu"
+      : "Close menu"
+    : language === "id"
+      ? "Buka menu"
+      : "Open menu";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40">
-      <a
-        href="#services"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:h-11 focus:items-center focus:rounded-full focus:bg-cream focus:px-5 focus:text-sm focus:font-bold focus:text-ink"
-      >
-        {dict.nav.skip}
-      </a>
-
-      <div className="flex items-center justify-between pl-6 pr-4 pt-5 lg:px-16 lg:pt-[30px]">
-        <a
-          href="#top"
-          className="relative font-sans text-[16px] font-bold leading-none tracking-[0.18em] text-[#F6F1E7] transition-colors hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-4 focus-visible:ring-offset-ink lg:-top-[5px] lg:text-[22px] lg:text-cream"
-        >
-          PURUSA UTAMA
+    <MotionConfig reducedMotion="user">
+      <header className="sticky top-0 z-50">
+        <a href="#main-content" className="skip-link">
+          {dict.nav.skip}
         </a>
 
-        <div className="hidden items-center lg:flex lg:gap-6 xl:gap-[76px]">
-          <nav
-            aria-label={language === "id" ? "Navigasi utama" : "Main navigation"}
-            className="flex items-center lg:gap-5 xl:gap-[10px]"
-          >
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="inline-flex h-11 items-center font-sans text-[17px] font-medium leading-[1.4] text-cream transition-colors hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-4 focus-visible:ring-offset-ink xl:w-[100px]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3 xl:gap-5">
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              aria-label={languageAria}
-              className="inline-flex h-11 w-16 items-center justify-center rounded-[22px] bg-ink/[0.55] font-sans text-[15px] font-bold leading-[1.4] text-cream backdrop-blur-sm transition-colors hover:bg-ink/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-            >
-              {languageLabel}
-            </button>
-            <a
-              href="#contact"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-clay px-6 font-sans text-base font-bold leading-[1.4] tracking-[0.02em] text-ink transition-colors hover:bg-[#e17b56] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink xl:h-[52px] xl:w-[164px] xl:px-0"
-            >
-              {dict.nav.contact}
-            </a>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 lg:hidden">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={languageAria}
-            className="inline-flex h-8 w-12 items-center justify-center rounded-[16px] bg-[#3A423E] font-sans text-[13px] font-bold leading-[1.4] text-[#F6F1E7] transition-colors hover:bg-[#48524d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-          >
-            {languageLabel}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label={
-              mobileMenuOpen
-                ? language === "id"
-                  ? "Tutup menu"
-                  : "Close menu"
-                : language === "id"
-                  ? "Buka menu"
-                  : "Open menu"
-            }
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-[16px] bg-[#3A423E] text-[#F6F1E7] transition-colors hover:bg-[#48524d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-          >
-            <span className="relative flex h-4 w-5 flex-col justify-between" aria-hidden="true">
-              <span
-                className={`block h-[2px] w-5 rounded-full bg-current transition-transform duration-200 ${
-                  mobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`block h-[2px] w-5 rounded-full bg-current transition-opacity duration-200 ${
-                  mobileMenuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-[2px] w-5 rounded-full bg-current transition-transform duration-200 ${
-                  mobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {mobileMenuOpen && (
         <div
-          id="mobile-menu"
-          className="menu-rise absolute inset-x-3 top-[64px] rounded-[24px] border border-sage/15 bg-ink/95 p-5 shadow-2xl shadow-black/40 backdrop-blur-md lg:hidden"
+          ref={headerBarRef}
+          className={`relative border-b backdrop-blur-xl transition-colors duration-200 ${
+            scrolled
+              ? "border-ink/10 bg-paper/[0.92] shadow-[0_8px_30px_-24px_rgba(17,24,21,0.45)]"
+              : "border-transparent bg-paper/85"
+          }`}
         >
-          <nav aria-label={language === "id" ? "Navigasi seluler" : "Mobile navigation"}>
-            <ul className="flex flex-col">
-              {links.map((link) => (
-                <li key={link.href} className="border-b border-sage/15 last:border-b-0">
-                  <a
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between py-3.5 font-sans text-base font-medium text-cream transition-colors hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <a
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-clay font-sans text-base font-bold text-white transition-colors hover:bg-[#e17b56] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-          >
-            {dict.nav.contact}
-          </a>
+          <div className="section-x mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 lg:h-[88px]">
+            <a
+              href="#top"
+              translate="no"
+              aria-label={dict.nav.home}
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper lg:gap-3"
+            >
+              <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 sm:h-9 sm:w-9" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[15px] font-black uppercase tracking-[0.08em] text-ink sm:text-[17px] lg:text-[19px]">
+                  Purusa Utama
+                </span>
+                <span className="mt-1 hidden text-[9.5px] font-medium uppercase tracking-[0.2em] text-ink/60 sm:block lg:text-[10px]">
+                  {language === "id" ? "Bali · Sejak 2000" : "Bali · Since 2000"}
+                </span>
+              </span>
+            </a>
+
+            <div className="hidden items-center gap-6 lg:flex xl:gap-10">
+              <nav aria-label={language === "id" ? "Navigasi utama" : "Main navigation"}>
+                <ul className="flex items-center gap-0.5 xl:gap-1">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className="group relative inline-flex h-11 items-center rounded-full px-3.5 text-[15px] font-medium leading-none text-ink/75 transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper xl:px-4"
+                      >
+                        {link.label}
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-3.5 bottom-2 h-[2px] origin-left scale-x-0 rounded-full bg-clay-deep transition-transform duration-200 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none xl:inset-x-4"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={toggleLanguage}
+                  aria-label={languageAria}
+                  className="inline-flex h-11 min-w-[60px] items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-cream/70 px-4 text-sm font-bold leading-none text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                >
+                  <span translate="no">{languageLabel}</span>
+                </button>
+                <a
+                  href="#contact"
+                  className="btn btn-primary group h-11 px-5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                >
+                  {dict.nav.contact}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                aria-label={languageAria}
+                className="inline-flex h-11 min-w-[56px] items-center justify-center rounded-full border border-ink/15 bg-cream/70 px-3.5 text-sm font-bold leading-none text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              >
+                <span translate="no">{languageLabel}</span>
+              </button>
+              <button
+                ref={menuButtonRef}
+                type="button"
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                aria-label={menuLabel}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-cream/70 text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              >
+                <span
+                  className="relative flex h-4 w-5 flex-col justify-between"
+                  aria-hidden="true"
+                >
+                  <span
+                    className={`block h-[2px] w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                      mobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
+                    }`}
+                  />
+                  <span
+                    className={`block h-[2px] w-5 rounded-full bg-current transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                      mobileMenuOpen ? "opacity-0" : ""
+                    }`}
+                  />
+                  <span
+                    className={`block h-[2px] w-5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                      mobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {mobileMenuOpen && (
+              <motion.div
+                key="mobile-menu"
+                id="mobile-menu"
+                initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{
+                  opacity: 0,
+                  y: -8,
+                  scale: 0.99,
+                  transition: { duration: 0.15, ease: "easeOut" },
+                }}
+                transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
+                className="absolute inset-x-3 top-full z-50 mt-2 origin-top-right rounded-[28px] border border-ink/10 bg-cream p-4 shadow-[0_24px_80px_-24px_rgba(17,24,21,0.35)] lg:hidden"
+              >
+                <nav aria-label={language === "id" ? "Navigasi seluler" : "Mobile navigation"}>
+                  <ul className="flex flex-col">
+                    {links.map((link) => (
+                      <li key={link.href} className="border-b border-ink/10 last:border-b-0">
+                        <a
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-12 items-center justify-between rounded-xl px-2 py-3 text-[17px] font-medium leading-none text-ink transition-colors duration-150 hover:text-clay-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                        >
+                          {link.label}
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-ink/40" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="btn btn-primary group mt-4 h-14 w-full px-6 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                >
+                  {dict.nav.contact}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                </a>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      )}
-    </header>
+      </header>
+    </MotionConfig>
   );
 }
