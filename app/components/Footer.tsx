@@ -79,7 +79,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://pos.purusautama.com/"
+                href="https://sewa.purusautama.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost-light group h-14 px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:h-[60px] lg:px-7"

@@ -63,7 +63,7 @@ export default function Hero() {
                 />
               </a>
               <a
-                href="https://pos.purusautama.com/"
+                href="https://sewa.purusautama.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline group h-14 px-7 text-[17px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
