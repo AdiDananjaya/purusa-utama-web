@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import BrandMark from "./BrandMark";
 
 export default function Navbar() {
   const { language, toggleLanguage, dict } = useLanguage();
@@ -110,7 +110,14 @@ export default function Navbar() {
               aria-label={dict.nav.home}
               className="group inline-flex min-h-11 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper lg:gap-3"
             >
-              <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 sm:h-9 sm:w-9" />
+              <Image
+                src="/images/logo-bulat.png"
+                alt=""
+                width={512}
+                height={512}
+                priority
+                className="h-10 w-10 shrink-0 rounded-full object-contain transition-transform duration-200 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 sm:h-11 sm:w-11"
+              />
               <span className="flex flex-col leading-none">
                 <span className="text-[15px] font-black uppercase tracking-[0.08em] text-ink sm:text-[17px] lg:text-[19px]">
                   Purusa Utama

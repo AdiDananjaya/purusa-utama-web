@@ -12,6 +12,7 @@ export const business = {
   name: "Purusa Utama",
   url: siteUrl,
   image: `${siteUrl}images/new-bali-modern/og-cover.jpg`,
+  logo: `${siteUrl}icon-512.png`,
   description:
     "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Seririt, Buleleng, dan seluruh Bali. Menciptakan suasana premium tak terlupakan untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
   foundingDate: "2000",
