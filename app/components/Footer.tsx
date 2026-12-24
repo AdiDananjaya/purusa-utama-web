@@ -5,7 +5,6 @@ import { ArrowUp, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { media } from "../data/media";
 import { servicePages } from "../data/servicePages";
-import BrandMark from "./BrandMark";
 import Reveal from "./Reveal";
 
 export default function Footer() {
@@ -41,7 +40,14 @@ export default function Footer() {
           <Reveal>
             <div>
               <div className="flex items-start gap-3 lg:gap-5">
-                <BrandMark className="mt-1 h-10 w-10 shrink-0 lg:mt-2 lg:h-16 lg:w-16" />
+                <Image
+                  src="/images/logo-bulat.png"
+                  alt=""
+                  width={512}
+                  height={512}
+                  sizes="(min-width: 1024px) 80px, 48px"
+                  className="mt-1 h-12 w-12 shrink-0 rounded-full object-contain lg:mt-2 lg:h-20 lg:w-20"
+                />
                 <h2
                   translate="no"
                   className="type-footer-brand font-display font-black uppercase leading-[0.92] tracking-[-0.04em] text-cream"
