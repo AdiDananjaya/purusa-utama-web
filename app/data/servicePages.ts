@@ -11,7 +11,9 @@ export type ServiceSlug =
   | "dekorasi-pernikahan-bali"
   | "sewa-kursi-meja-bali"
   | "sewa-ac-pencahayaan-bali"
-  | "event-corporate-bali";
+  | "event-corporate-bali"
+  | "sewa-tenda-seririt"
+  | "sewa-tenda-buleleng";
 
 export type ServiceSection = {
   title: Localized;
@@ -809,6 +811,260 @@ export const servicePages: ServicePageData[] = [
       },
     ],
     related: ["sewa-tenda-vip-bali", "sewa-kursi-meja-bali", "sewa-ac-pencahayaan-bali"],
+  },
+  {
+    slug: "sewa-tenda-seririt",
+    order: 7,
+    navLabel: { id: "Sewa Tenda Seririt", en: "Seririt Tent Rental" },
+    eyebrow: { id: "SERIRIT, BULELENG", en: "SERIRIT, BULELENG" },
+    metaTitle: "Sewa Tenda Seririt Bali untuk Pernikahan & Acara",
+    metaDescription:
+      "Sewa tenda Seririt untuk pernikahan, syukuran, dan acara keluarga di Seririt, Buleleng. Tenda VIP, plafon, kursi, meja, AC, dan dekorasi dari Purusa Utama.",
+    schemaName: "Sewa Tenda Seririt",
+    h1: {
+      id: "Sewa Tenda Seririt untuk Pernikahan & Berbagai Acara",
+      en: "Tent Rentals in Seririt for Weddings & Events",
+    },
+    lead: {
+      id: "Purusa Utama melayani sewa tenda di Seririt, Kecamatan Seririt, Kabupaten Buleleng — dari tenda VIP hingga tenda plafon lengkap dengan kursi, meja, AC, dan dekorasi acara.",
+      en: "Purusa Utama provides tent rentals in Seririt, Buleleng — from VIP tents to ceiling tents, complete with chairs, tables, AC, and event decoration.",
+    },
+    cardSummary: {
+      id: "Sewa tenda untuk pernikahan dan acara keluarga di Seririt, Buleleng.",
+      en: "Tent rentals for weddings and family celebrations in Seririt, Buleleng.",
+    },
+    image: {
+      src: media.services["standard-tents"].src,
+      alt: media.services["standard-tents"].alt,
+    },
+    highlights: [
+      { id: "Berbasis di Seririt, Buleleng", en: "Based in Seririt, Buleleng" },
+      { id: "Tenda VIP & tenda plafon", en: "VIP & ceiling tents" },
+      { id: "Kursi, meja, AC & dekorasi", en: "Chairs, tables, AC & decoration" },
+      { id: "Melayani Seririt & sekitarnya", en: "Serving Seririt & nearby areas" },
+    ],
+    introTitle: {
+      id: "Penyedia sewa tenda di Seririt sejak tahun 2000",
+      en: "Tent rentals in Seririt since 2000",
+    },
+    intro: [
+      {
+        id: "Purusa Utama berbasis di Ringdikit, Kecamatan Seririt, Kabupaten Buleleng. Kami membantu warga Seririt dan sekitarnya menyiapkan tenda untuk pernikahan, syukuran, ulang tahun, hingga acara perusahaan.",
+        en: "Purusa Utama is based in Ringdikit, Seririt District, Buleleng. We help families and organisers in Seririt and nearby areas prepare tents for weddings, thanksgiving gatherings, birthdays, and company events.",
+      },
+      {
+        id: "Karena berada di Seririt, kami dapat berdiskusi langsung tentang lokasi acara, perkiraan jumlah tamu, dan perlengkapan yang dibutuhkan agar penataan berjalan rapi.",
+        en: "Because we are based in Seririt, we can discuss your venue, estimated guest count, and equipment needs directly so the setup comes together neatly.",
+      },
+    ],
+    sections: [
+      {
+        title: {
+          id: "Tenda untuk pernikahan dan acara keluarga di Seririt",
+          en: "Tents for weddings and family events in Seririt",
+        },
+        body: {
+          id: "Tenda VIP dan tenda plafon dapat disesuaikan dengan suasana acara Anda, baik di halaman rumah, area upacara, villa, maupun lokasi terbuka di Seririt dan sekitarnya.",
+          en: "VIP and ceiling tents can be matched to your celebration, whether it takes place in a family courtyard, ceremony area, villa, or open venue in Seririt and nearby areas.",
+        },
+      },
+      {
+        title: {
+          id: "Dekorasi dan perlengkapan dalam satu koordinasi",
+          en: "Decoration and equipment under one coordination",
+        },
+        body: {
+          id: "Lengkapi sewa tenda dengan dekorasi pernikahan, kursi, meja, pendingin ruangan portabel, dan tata pencahayaan yang direncanakan bersama tim Purusa Utama.",
+          en: "Add wedding decoration, chairs, tables, portable air conditioning, and lighting to your tent rental, all planned together with the Purusa Utama team.",
+        },
+        bullets: [
+          { id: "Tenda VIP dan tenda plafon", en: "VIP and ceiling tents" },
+          { id: "Kursi dan meja acara", en: "Event chairs and tables" },
+          { id: "AC portabel dan pencahayaan", en: "Portable AC and lighting" },
+          { id: "Dekorasi acara", en: "Event decoration" },
+        ],
+      },
+      {
+        title: {
+          id: "Melayani Seririt hingga wilayah Buleleng lainnya",
+          en: "From Seririt to other parts of Buleleng",
+        },
+        body: {
+          id: "Selain Seririt, kami juga melayani acara di berbagai wilayah Kabupaten Buleleng dan Bali. Sampaikan tanggal, lokasi, dan kebutuhan acara Anda untuk membahas perlengkapan yang sesuai.",
+          en: "Beyond Seririt, we also serve events across Buleleng and Bali. Share your date, venue, and requirements to discuss the right equipment for your event.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          id: "Apakah melayani sewa tenda di Seririt?",
+          en: "Do you rent tents in Seririt?",
+        },
+        answer: {
+          id: "Ya. Purusa Utama berbasis di Ringdikit, Kecamatan Seririt, dan melayani sewa tenda untuk pernikahan, acara keluarga, serta acara perusahaan di Seririt dan sekitarnya.",
+          en: "Yes. Purusa Utama is based in Ringdikit, Seririt District, and provides tent rentals for weddings, family gatherings, and company events in Seririt and nearby areas.",
+        },
+      },
+      {
+        question: {
+          id: "Tenda apa saja yang tersedia untuk acara di Seririt?",
+          en: "Which tents are available for events in Seririt?",
+        },
+        answer: {
+          id: "Kami menyediakan tenda VIP dengan dekorasi eksklusif dan tenda plafon untuk berbagai acara. Keduanya dapat dilengkapi kursi, meja, AC portabel, dan pencahayaan.",
+          en: "We offer VIP tents with exclusive decoration and ceiling tents for a range of events. Both can be paired with chairs, tables, portable AC, and lighting.",
+        },
+      },
+      {
+        question: {
+          id: "Apakah bisa menggabungkan tenda dengan dekorasi pernikahan?",
+          en: "Can I combine the tent with wedding decoration?",
+        },
+        answer: {
+          id: "Bisa. Tenda, dekorasi pernikahan, kursi, meja, pendingin ruangan, dan pencahayaan dapat direncanakan dalam satu koordinasi.",
+          en: "Yes. The tent, wedding decoration, chairs, tables, cooling, and lighting can all be planned together through one coordination.",
+        },
+      },
+      {
+        question: {
+          id: "Bagaimana cara memesan sewa tenda di Seririt?",
+          en: "How do I book a tent rental in Seririt?",
+        },
+        answer: {
+          id: "Hubungi kami melalui WhatsApp atau situs pesan online. Sampaikan tanggal, lokasi acara di Seririt, perkiraan jumlah tamu, dan perlengkapan yang dibutuhkan.",
+          en: "Contact us via WhatsApp or our online booking site. Share your date, venue in Seririt, estimated guest count, and required equipment.",
+        },
+      },
+    ],
+    related: ["sewa-tenda-vip-bali", "sewa-tenda-plafon-bali", "sewa-tenda-buleleng"],
+  },
+  {
+    slug: "sewa-tenda-buleleng",
+    order: 8,
+    navLabel: { id: "Sewa Tenda Buleleng", en: "Buleleng Tent Rental" },
+    eyebrow: { id: "BULELENG, BALI", en: "BULELENG, BALI" },
+    metaTitle: "Sewa Tenda Buleleng Bali untuk Pernikahan & Acara",
+    metaDescription:
+      "Sewa tenda Buleleng untuk pernikahan, acara keluarga, dan corporate event di Seririt, Singaraja, Lovina, dan wilayah Buleleng. Tenda VIP, plafon, kursi, meja, AC, dekorasi.",
+    schemaName: "Sewa Tenda Buleleng",
+    h1: {
+      id: "Sewa Tenda Buleleng untuk Pernikahan, Acara Keluarga & Corporate",
+      en: "Tent Rentals in Buleleng for Weddings, Family Events & Corporate Functions",
+    },
+    lead: {
+      id: "Purusa Utama melayani sewa tenda di berbagai wilayah Kabupaten Buleleng — termasuk Seririt, Lovina, dan Singaraja — untuk pernikahan, acara keluarga, hingga event perusahaan.",
+      en: "Purusa Utama provides tent rentals across Buleleng — including Seririt, Lovina, and Singaraja — for weddings, family celebrations, and corporate events.",
+    },
+    cardSummary: {
+      id: "Sewa tenda untuk pernikahan, acara keluarga, dan corporate di wilayah Buleleng.",
+      en: "Tent rentals for weddings, family celebrations, and corporate events across Buleleng.",
+    },
+    image: {
+      src: media.services["vip-tents"].src,
+      alt: media.services["vip-tents"].alt,
+    },
+    highlights: [
+      { id: "Melayani berbagai wilayah Buleleng", en: "Serving locations across Buleleng" },
+      { id: "Tenda VIP & tenda plafon", en: "VIP & ceiling tents" },
+      { id: "Kursi, meja, AC, cahaya & dekorasi", en: "Chairs, tables, AC, lighting & decoration" },
+      { id: "Berpengalaman sejak tahun 2000", en: "Experienced since 2000" },
+    ],
+    introTitle: {
+      id: "Sewa tenda untuk acara di Buleleng dan sekitarnya",
+      en: "Tent rentals for events across Buleleng",
+    },
+    intro: [
+      {
+        id: "Kabupaten Buleleng memiliki beragam lokasi acara, dari halaman rumah keluarga hingga area terbuka dan venue pilihan. Purusa Utama membantu menyiapkan tenda dan perlengkapan yang sesuai dengan kebutuhan acara Anda.",
+        en: "Buleleng offers a wide variety of event settings, from family courtyards to open venues. Purusa Utama helps prepare tents and equipment to suit your celebration.",
+      },
+      {
+        id: "Berbasis di Ringdikit, Seririt, kami telah melayani pernikahan dan acara di Buleleng serta Bali sejak tahun 2000 dengan koordinasi yang mudah dan penataan yang rapi.",
+        en: "Based in Ringdikit, Seririt, we have served weddings and events in Buleleng and across Bali since 2000 with straightforward coordination and neat setups.",
+      },
+    ],
+    sections: [
+      {
+        title: {
+          id: "Pilihan tenda sesuai jenis dan skala acara",
+          en: "Tent options for every event type and size",
+        },
+        body: {
+          id: "Pilih tenda VIP untuk acara utama yang berkesan atau tenda plafon untuk area yang tampil bersih dan tertata. Ukuran, bentuk, dan tata letak dapat didiskusikan berdasarkan lokasi serta perkiraan jumlah tamu.",
+          en: "Choose a VIP tent for a memorable main area or a ceiling tent for a clean, composed look. Size, shape, and layout can be discussed based on your venue and estimated guest count.",
+        },
+      },
+      {
+        title: {
+          id: "Perlengkapan acara lengkap dalam satu koordinasi",
+          en: "Complete event equipment through one coordination",
+        },
+        body: {
+          id: "Selain tenda, tersedia kursi, meja, AC portabel, tata pencahayaan, dan dekorasi pernikahan. Anda dapat memilih kombinasi yang paling sesuai dengan acara Anda di Buleleng.",
+          en: "Alongside tents, we provide chairs, tables, portable AC, lighting, and wedding decoration. You can choose the combination that best fits your event in Buleleng.",
+        },
+        bullets: [
+          { id: "Tenda VIP dan tenda plafon", en: "VIP and ceiling tents" },
+          { id: "Kursi dan meja acara", en: "Event chairs and tables" },
+          { id: "AC portabel dan tata cahaya", en: "Portable AC and lighting" },
+          { id: "Dekorasi pernikahan", en: "Wedding decoration" },
+        ],
+      },
+      {
+        title: {
+          id: "Konsultasikan kebutuhan acara Anda di Buleleng",
+          en: "Discuss your event needs in Buleleng",
+        },
+        body: {
+          id: "Sampaikan tanggal, lokasi, perkiraan jumlah tamu, dan jenis acara Anda melalui WhatsApp atau situs pesan online. Tim kami akan membantu merekomendasikan tenda dan perlengkapan yang sesuai.",
+          en: "Share your date, venue, estimated guest count, and event type via WhatsApp or our online booking site. Our team will help recommend suitable tents and equipment.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          id: "Apakah melayani sewa tenda di seluruh Buleleng?",
+          en: "Do you rent tents across Buleleng?",
+        },
+        answer: {
+          id: "Ya. Kami berbasis di Seririt, Buleleng, dan melayani berbagai wilayah di Buleleng termasuk Seririt, Lovina, Singaraja, dan sekitarnya. Hubungi kami untuk membahas lokasi acara Anda.",
+          en: "Yes. We are based in Seririt, Buleleng, and serve locations across Buleleng including Seririt, Lovina, Singaraja, and surrounding areas. Contact us to discuss your venue.",
+        },
+      },
+      {
+        question: {
+          id: "Apa perbedaan tenda VIP dan tenda plafon?",
+          en: "What is the difference between a VIP tent and a ceiling tent?",
+        },
+        answer: {
+          id: "Tenda VIP memiliki dekorasi eksklusif untuk acara utama, sedangkan tenda plafon menonjolkan penutup langit-langit yang rapi. Keduanya dapat disesuaikan dengan kebutuhan acara Anda.",
+          en: "VIP tents feature exclusive decoration for a main event area, while ceiling tents highlight a neat fabric ceiling. Both can be adapted to your event requirements.",
+        },
+      },
+      {
+        question: {
+          id: "Apakah bisa sewa tenda untuk event corporate di Buleleng?",
+          en: "Can I rent tents for a corporate event in Buleleng?",
+        },
+        answer: {
+          id: "Bisa. Kami melayani kebutuhan tenda, kursi, meja, AC portabel, dan pencahayaan untuk gathering, seminar, hingga acara malam perusahaan.",
+          en: "Yes. We support tent, chair, table, portable AC, and lighting needs for gatherings, seminars, and evening company functions.",
+        },
+      },
+      {
+        question: {
+          id: "Bagaimana cara memesan sewa tenda di Buleleng?",
+          en: "How do I book a tent rental in Buleleng?",
+        },
+        answer: {
+          id: "Hubungi kami melalui WhatsApp atau situs pesan online. Sampaikan tanggal, lokasi acara di Buleleng, perkiraan jumlah tamu, dan perlengkapan yang dibutuhkan.",
+          en: "Contact us via WhatsApp or our online booking site. Share your date, venue in Buleleng, estimated guest count, and required equipment.",
+        },
+      },
+    ],
+    related: ["sewa-tenda-vip-bali", "sewa-tenda-plafon-bali", "sewa-tenda-seririt"],
   },
 ];
 

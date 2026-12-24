@@ -40,12 +40,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.purusautama.com/"),
   title: {
-    default: "Purusa Utama | Sewa Tenda & Dekorasi Bali",
+    default: "Purusa Utama | Sewa Tenda Seririt, Buleleng & Dekorasi Bali",
     template: "%s | Purusa Utama",
   },
   description:
-    "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Bali. Menciptakan suasana premium tak terlupakan untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
+    "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Seririt, Buleleng, dan seluruh Bali. Suasana premium untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
   keywords: [
+    "sewa tenda seririt",
+    "sewa tenda buleleng",
+    "sewa tenda di seririt",
+    "sewa tenda di buleleng",
+    "tenda seririt",
+    "tenda buleleng",
     "sewa tenda bali",
     "dekorasi pernikahan bali",
     "bali wedding tent rental",
@@ -66,9 +72,9 @@ export const metadata: Metadata = {
     locale: "id_ID",
     alternateLocale: "en_US",
     url: "https://www.purusautama.com/",
-    title: "Purusa Utama | Sewa Tenda & Dekorasi Bali",
+    title: "Purusa Utama | Sewa Tenda Seririt, Buleleng & Dekorasi Bali",
     description:
-      "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Bali. Menciptakan suasana premium tak terlupakan untuk acara Anda.",
+      "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Seririt, Buleleng, dan seluruh Bali. Suasana premium untuk acara Anda.",
     siteName: "Purusa Utama",
     images: [
       {
@@ -81,9 +87,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Purusa Utama | Sewa Tenda & Dekorasi Bali",
+    title: "Purusa Utama | Sewa Tenda Seririt, Buleleng & Dekorasi Bali",
     description:
-      "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Bali. Menciptakan suasana premium tak terlupakan untuk acara Anda.",
+      "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Seririt, Buleleng, dan seluruh Bali. Suasana premium untuk acara Anda.",
     images: ["/images/new-bali-modern/og-cover.jpg"],
   },
   robots: {

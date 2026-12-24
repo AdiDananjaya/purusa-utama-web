@@ -144,7 +144,7 @@ export default function ServicePageView({ page }: { page: ServicePageData }) {
                     {dict.hero.location}
                   </span>
                   <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink/25 sm:block" />
-                  <span>{isIndonesian ? "Melayani wilayah Bali" : "Serving all of Bali"}</span>
+                  <span>{isIndonesian ? "Melayani Seririt, Buleleng & Bali" : "Serving Seririt, Buleleng & Bali"}</span>
                 </div>
               </div>
 

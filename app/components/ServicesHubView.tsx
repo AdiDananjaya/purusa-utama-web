@@ -67,8 +67,8 @@ export default function ServicesHubView() {
                 style={{ animationDelay: "90ms" }}
               >
                 {isIndonesian
-                  ? "Layanan Sewa Tenda & Dekorasi Elegan di Bali"
-                  : "Elegant Tent Rental & Decoration Services in Bali"}
+                  ? "Layanan Sewa Tenda & Dekorasi Elegan di Seririt, Buleleng & Bali"
+                  : "Elegant Tent Rental & Decoration Services in Seririt, Buleleng & Bali"}
               </h1>
 
               <p
@@ -76,8 +76,8 @@ export default function ServicesHubView() {
                 style={{ animationDelay: "170ms" }}
               >
                 {isIndonesian
-                  ? "Dari tenda VIP hingga dekorasi pernikahan dan perlengkapan acara, pilih layanan yang sesuai dengan kebutuhan acara Anda. Purusa Utama melayani Buleleng dan berbagai wilayah di Bali sejak tahun 2000."
-                  : "From VIP tents to wedding decoration and complete event equipment, choose the service that fits your celebration. Purusa Utama has served Buleleng and locations across Bali since 2000."}
+                  ? "Dari tenda VIP hingga dekorasi pernikahan dan perlengkapan acara, pilih layanan yang sesuai dengan kebutuhan acara Anda. Purusa Utama melayani sewa tenda di Seririt, Buleleng, dan berbagai wilayah Bali sejak tahun 2000."
+                  : "From VIP tents to wedding decoration and complete event equipment, choose the service that fits your celebration. Purusa Utama has provided tent rentals in Seririt, Buleleng, and locations across Bali since 2000."}
               </p>
 
               <div

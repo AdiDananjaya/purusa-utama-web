@@ -18,6 +18,8 @@ const DEFAULT_PATHS = [
   "/layanan/sewa-kursi-meja-bali",
   "/layanan/sewa-ac-pencahayaan-bali",
   "/layanan/event-corporate-bali",
+  "/layanan/sewa-tenda-seririt",
+  "/layanan/sewa-tenda-buleleng",
 ];
 
 async function findKey() {

@@ -13,7 +13,7 @@ export const business = {
   url: siteUrl,
   image: `${siteUrl}images/new-bali-modern/og-cover.jpg`,
   description:
-    "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Bali. Menciptakan suasana premium tak terlupakan untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
+    "Sewa tenda VIP, kursi, meja, dan dekorasi elegan di Seririt, Buleleng, dan seluruh Bali. Menciptakan suasana premium tak terlupakan untuk pernikahan, corporate event, dan acara sejak tahun 2000.",
   foundingDate: "2000",
   telephone: "+6289505880643",
   address: {
@@ -24,10 +24,20 @@ export const business = {
     postalCode: "81153",
     addressCountry: "ID",
   },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Bali",
-  },
+  areaServed: [
+    {
+      "@type": "AdministrativeArea",
+      name: "Kecamatan Seririt",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Kabupaten Buleleng",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Bali",
+    },
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Layanan Purusa Utama",

@@ -4,9 +4,9 @@ import { siteOrigin } from "../data/business";
 import { servicePages } from "../data/servicePages";
 
 const hubUrl = `${siteOrigin}/layanan`;
-const hubTitle = "Layanan Sewa Tenda & Dekorasi Bali";
+const hubTitle = "Layanan Sewa Tenda Seririt, Buleleng & Dekorasi Bali";
 const hubDescription =
-  "Jelajahi layanan Purusa Utama di Bali: sewa tenda VIP, tenda plafon, dekorasi pernikahan, kursi & meja, AC & pencahayaan, serta perlengkapan event corporate.";
+  "Layanan Purusa Utama di Seririt, Buleleng, dan Bali: sewa tenda VIP, tenda plafon, dekorasi pernikahan, kursi & meja, AC & pencahayaan, serta event corporate.";
 
 export const metadata: Metadata = {
   title: hubTitle,
